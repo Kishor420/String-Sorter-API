@@ -30,7 +30,7 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
 
   try {
     const body = getBody(req);
-    const data = body?.data;
+    const data = body?.['data'];
 
     if (data === undefined || data === null) {
       return res.status(400).json({ error: '"data" field is required' });
