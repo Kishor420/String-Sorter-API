@@ -1,0 +1,174 @@
+<mat-toolbar class="toolbar">
+  <mat-icon>sort_by_alpha</mat-icon>
+  <span class="toolbar-title">String Sorter</span>
+  <span class="spacer"></span>
+  <a
+    mat-icon-button
+    href="https://github.com"
+    target="_blank"
+    matTooltip="View on GitHub"
+    aria-label="GitHub repository"
+  >
+    <mat-icon>code</mat-icon>
+  </a>
+</mat-toolbar>
+
+<main class="container">
+  <section class="hero">
+    <h1>Sort any string, instantly.</h1>
+    <p class="subtitle">
+      A tiny API that takes a string, breaks it into characters, sorts them
+      alphabetically, and hands them back. Give it a spin.
+    </p>
+  </section>
+
+  <mat-tab-group class="tabs" animationDuration="250ms" dynamicHeight>
+    <!-- ───────── Tab 1: Try the API ───────── -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon class="tab-icon">science</mat-icon>
+        Try It
+      </ng-template>
+
+      <div class="tab-body">
+        <mat-card appearance="outlined">
+          <mat-card-content>
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Enter a string</mat-label>
+              <input
+                matInput
+                [(ngModel)]="inputString"
+                placeholder='e.g. "example"'
+                (keyup.enter)="sortString()"
+              />
+              <mat-icon matSuffix>text_fields</mat-icon>
+            </mat-form-field>
+
+            <button
+              mat-flat-button
+              color="primary"
+              class="action-btn"
+              (click)="sortString()"
+              [disabled]="sortLoading"
+            >
+              @if (sortLoading) {
+                <mat-spinner diameter="20" class="btn-spinner"></mat-spinner>
+              } @else {
+                <mat-icon>sort</mat-icon>
+              }
+              Sort Characters
+            </button>
+          </mat-card-content>
+        </mat-card>
+
+        @if (sortResult) {
+          <mat-card appearance="outlined" class="result-card">
+            <mat-card-content>
+              <div class="label-row">
+                <span class="label">Sorted Characters</span>
+                <button
+                  mat-icon-button
+                  matTooltip="Copy JSON"
+                  (click)="copyJson(sortResult)"
+                >
+                  <mat-icon>content_copy</mat-icon>
+                </button>
+              </div>
+
+              <div class="char-grid">
+                @for (char of sortResult.word; track $index) {
+                  <span
+                    class="char-badge"
+                    [style.animation-delay.ms]="$index * 40"
+                  >
+                    {{ char }}
+                  </span>
+                }
+              </div>
+
+              <pre class="json-block">{{ sortResult | json }}</pre>
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+    </mat-tab>
+
+    <!-- ───────── Tab 2: Validate Endpoint ───────── -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon class="tab-icon">verified</mat-icon>
+        Validate
+      </ng-template>
+
+      <div class="tab-body">
+        <mat-card appearance="outlined">
+          <mat-card-content>
+            <p class="card-hint">
+              Enter your email and API endpoint URL to run the official
+              validation check.
+            </p>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Email address</mat-label>
+              <input
+                matInput
+                [(ngModel)]="email"
+                type="email"
+                placeholder="you@example.com"
+              />
+              <mat-icon matSuffix>email</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>API endpoint URL</mat-label>
+              <input
+                matInput
+                [(ngModel)]="apiUrl"
+                type="url"
+                placeholder="https://your-app.vercel.app/api/sort"
+              />
+              <mat-icon matSuffix>link</mat-icon>
+            </mat-form-field>
+
+            <button
+              mat-flat-button
+              color="primary"
+              class="action-btn"
+              (click)="validateEndpoint()"
+              [disabled]="validateLoading"
+            >
+              @if (validateLoading) {
+                <mat-spinner diameter="20" class="btn-spinner"></mat-spinner>
+              } @else {
+                <mat-icon>verified</mat-icon>
+              }
+              Validate Endpoint
+            </button>
+          </mat-card-content>
+        </mat-card>
+
+        @if (validateResult) {
+          <mat-card appearance="outlined" class="result-card">
+            <mat-card-content>
+              <div class="label-row">
+                <span class="label">Validation Response</span>
+                <button
+                  mat-icon-button
+                  matTooltip="Copy JSON"
+                  (click)="copyJson(validateResult)"
+                >
+                  <mat-icon>content_copy</mat-icon>
+                </button>
+              </div>
+              <pre class="json-block">{{ validateResult | json }}</pre>
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</main>
+
+<footer class="footer">
+  Built with Angular &amp; Vercel &mdash; String Sorter API
+</footer>
